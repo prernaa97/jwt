@@ -57,3 +57,12 @@ export const fetch = async(request,response,next)=>{
 export const gyaan = async(request,response,next)=>{
   return response.status(200).json("gyaan lelo thoda mujhse");
 }
+
+export const updation= async(request,response,next)=>{
+  try{
+    const user= await User.findByIdAndUpdate(request.params.id,request.body,{new:true});
+    response.json(user);
+  }catch(err){
+    response.status(500).json({error:"some error is there in updation"})
+  }
+};
